@@ -6,5 +6,15 @@
     <true/>
     <key>com.apple.security.device.camera</key>
     <true/>
+    <!--
+      The mesh-llm native runtime (libllama/libggml/*) is downloaded at runtime
+      into ~/Library/Caches/mesh-llm and is only adhoc/linker-signed (no Team ID).
+      Under the hardened runtime, library validation refuses to dlopen dylibs
+      whose Team ID differs from this app's, which breaks "Share compute" with
+      "different Team IDs". This exemption permits loading the externally-fetched
+      native runtime. See mesh-llm-host-runtime `dynamic-native-runtime`.
+    -->
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
 </dict>
 </plist>
