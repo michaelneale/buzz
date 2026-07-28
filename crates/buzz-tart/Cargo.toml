@@ -1,0 +1,27 @@
+[package]
+name = "buzz-tart"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Tart-isolated Goose agent launcher spike for Buzz"
+
+[lib]
+name = "buzz_tart"
+path = "src/lib.rs"
+
+[[bin]]
+name = "buzz-tart"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+subtle = { workspace = true }
+tempfile = "3"
+thiserror = { workspace = true }
+uuid = { workspace = true }
+zeroize = { workspace = true }

@@ -1,0 +1,20 @@
+version: 1
+vm:
+  name: buzz-agent
+
+guest:
+  workspace: /Users/admin/workspaces/buzz
+  state_root: /Users/admin/.local/state/buzz-agent
+  goose:
+    type: installed
+    path: /usr/local/bin/goose
+
+outer:
+  always_allow: [tree, shell, write, edit]
+
+inference:
+  # Research-only: the guarded host-CLI path has not passed live E2E.
+  type: host_cli
+  runtime: claude
+  adapter_command: claude-agent-acp
+  host_gateway: 192.168.64.1

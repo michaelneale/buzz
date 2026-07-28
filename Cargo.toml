@@ -26,6 +26,7 @@ members = [
     "crates/buzz-pair-relay",
     "crates/buzz-relay-mesh",
     "crates/buzz-dev-mcp",
+    "crates/buzz-tart",
     "examples/countdown-bot",
 ]
 exclude = ["desktop/src-tauri"]

@@ -1,0 +1,23 @@
+version: 1
+vm:
+  name: buzz-agent
+
+guest:
+  workspace: /Users/admin/workspaces/buzz
+  state_root: /Users/admin/.local/state/buzz-agent
+  goose:
+    type: copy_host
+    source: /Users/you/.local/bin/goose # replace with `command -v goose`
+    destination: /Users/admin/.cache/buzz/bin/goose
+
+outer:
+  always_allow: [tree, shell, write, edit]
+
+inference:
+  # Research-only: the guarded host-CLI path has not passed live E2E.
+  type: host_cli
+  runtime: codex
+  adapter_command: codex-acp
+  # Tart's NAT gateway as seen by the guest. Make this explicit rather than
+  # silently assuming every VM uses Tart's usual 192.168.64.0/24 network.
+  host_gateway: 192.168.64.1

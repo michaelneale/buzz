@@ -1,0 +1,23 @@
+version: 1
+vm:
+  name: buzz-agent
+
+guest:
+  workspace: /Users/admin/workspaces/buzz
+  state_root: /Users/admin/.local/state/buzz-agent
+  goose:
+    # JIT-copy a macOS arm64 Goose build; no project bind mount is involved.
+    type: copy_host
+    source: /Users/you/.local/bin/goose # replace with `command -v goose`
+    destination: /Users/admin/.cache/buzz/bin/goose
+
+outer:
+  # These are Goose Developer tools, executed inside Tart by the outer loop.
+  always_allow: [tree, shell, write, edit]
+
+inference:
+  type: api_key
+  provider: open_ai
+  model: gpt-5.4
+  # This is a host env-var reference, never the key itself.
+  credential_from_env: OPENAI_API_KEY
